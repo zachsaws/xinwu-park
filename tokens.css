@@ -1,0 +1,23 @@
+/* 新物公园 XINWU PARK — 极简美学与精工令牌 v8 */
+:root {
+  --xw-white: #FFFFFF;
+  --xw-canvas: #F5F4F2;
+  --xw-dark: #08080A;
+  --xw-ink: #111111;
+  --xw-ink-muted: #6E6D68;
+  --xw-line: rgba(17, 17, 17, 0.11);
+  --xw-line-dark: rgba(255, 255, 255, 0.14);
+
+  /* 高能国际新物橙 */
+  --xw-orange: #FD5900;
+  --xw-orange-poster: #DB4206;
+
+  /* 品牌家族识别色 */
+  --xw-c-launch: #EED34E;
+  --xw-c-archive: #2C46CE;
+  --xw-c-player: #EA542E;
+  --xw-c-lab: #CFE696;
+
+  --xw-font: 'MiSans', 'PingFang SC', 'Hiragino Sans GB', -apple-system, sans-serif;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
