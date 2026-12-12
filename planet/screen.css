@@ -376,5 +376,9 @@ footer{position:absolute;bottom:0;left:var(--pad);right:var(--pad);display:flex;
  #contact{padding-bottom:146px}
 }
 @media(max-width:360px){header .brand{gap:4px}header .brand>img{width:26px}header .brand span img{width:68px}header .brand small{font-size:7px;letter-spacing:1.56px}#join{font-size:13px;padding:10px 12px}}
-button#draft{width:100%;border:0;border-radius:3em}
+#copyNote{display:block;margin:.87em auto 0;color:#36373d;font-size:clamp(13px,1vw,19px)}
+#copyNote:hover,#email:hover{color:#bb3a00}
+.letter{padding-bottom:3.45%}
+#contact .address{gap:1em;flex-wrap:wrap}
+#email{user-select:all}
 #manualCopy{height:9em;overflow:auto;line-height:1.55}

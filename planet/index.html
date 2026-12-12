@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#edf1f6">
 <meta name="description" content="新物公园，专注于 AI 硬件与创新软件的新品集合店。从精选零售、上市前验证，到新品发行。"><title>新物公园 XINWU PARK · 世界正在不断上新｜愿景预览</title>
 <link rel="icon" href="media/favicon.svg">
-<link rel="stylesheet" href="screen.css">
+<link rel="stylesheet" href="screen.css?v=2">
 </head>
 <body>
 <header>
@@ -111,7 +111,7 @@
 <h3>带上新品，<br>公园见。</h3>
 <p id="brief">发来产品链接或一段演示视频，<br>聊聊你想让谁先用上它。</p>
 <div id="intents" role="group" aria-label="合作方向"></div>
-<div class="address">填写后可复制，方便发给新物公园团队。</div>
+<div class="address"><a id="email" href="mailto:zachsaws@gmail.com">zachsaws@gmail.com</a> <button id="copyMail">复制邮箱</button></div>
 </div>
 <div class="press">
  <div class="ticket" id="ticket">
@@ -122,7 +122,8 @@
    <input id="who" maxlength="60" placeholder="产品名或链接（选填）" autocomplete="off">
    <label id="fieldNote" for="note">想和我们聊什么</label>
    <textarea rows="2" id="note" maxlength="220" placeholder="一句话就好（选填）"></textarea>
-   <button id="draft" type="button" aria-live="polite">复制合作意向 <span>↗</span></button><textarea id="manualCopy" aria-label="合作内容，请手动复制" hidden readonly></textarea>
+   <a id="draft" href="mailto:zachsaws@gmail.com">打开邮件草稿 <span>↗</span></a>
+   <button id="copyNote" type="button" aria-live="polite">复制合作意向</button><textarea id="manualCopy" aria-label="合作内容，请手动复制" hidden readonly></textarea>
   </div>
   <div class="tear"><i></i> <b>BRAND　/　XINWU PARK</b></div>
  </div>
@@ -131,5 +132,5 @@
 <small class="previewNote">中期愿景预览 · 门店与发行场景为演示</small><a class="follow" href="#window">回到顶部 <span>↑</span></a></footer>
 </section>
 </main>
-<script defer src="park.min.js"></script>
+<script defer src="park.min.js?v=2"></script>
 </body></html>

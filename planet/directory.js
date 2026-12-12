@@ -129,6 +129,7 @@ export function directory(){
  const talk=()=>choose('渠道发行',[titles[active()[selected]],filter.value===active()[selected]?facet:''].filter(Boolean).join(' · '));
  $('#discuss').onclick=talk;
  $('#byCategory').onclick=()=>{if(filter.value)talk();else choose('渠道发行')};
+ const mail=$('#email').textContent.trim();
  let summaryText='',notice;
  const who=$('#who'),note=$('#note'),states={},intents=Object.keys(offers);
  let current='',area='';
@@ -141,8 +142,10 @@ export function directory(){
   const topic=['希望顾客体验的功能','上市前想确认的问题','希望拓展的渠道','顾客想体验的产品'][intents.indexOf(current)];
   lines.push(topic+'：'+note.value.trim(),'','联系人与联系方式：');
   summaryText=lines.join('\n');
+  const subject=['新物公园',current,area,Array.from(who.value.trim()).slice(0,30).join('')].filter(Boolean).join('｜');
+  $('#draft').href='mailto:'+mail+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(summaryText);
   $('#manualCopy').hidden=true;
-  $('#draft').firstChild.textContent='复制合作意向 '
+  $('#copyNote').firstChild.textContent='复制合作意向 '
  }
  function choose(k,interest=''){
   if(current)states[current]=[who.value,note.value,area];
@@ -164,9 +167,15 @@ export function directory(){
  for(const k of intents){const b=el('button',k);b.onclick=()=>choose(k,k===current?area:(states[k]?.[2]||''));$('#intents').append(b)}
  document.querySelectorAll('[data-intent]').forEach(a=>a.onclick=()=>choose(a.dataset.intent));
  choose('入店选品');
- $('#draft').onclick=async()=>{
+ $('#copyMail').onclick=async e=>{
+  const button=e.currentTarget;
+  try{await navigator.clipboard.writeText(mail);button.textContent='已复制'}
+  catch{const selection=window.getSelection();selection.selectAllChildren($('#email'));button.textContent='已选中，请复制'}
+  setTimeout(()=>button.textContent='复制邮箱',2200)
+ };
+ $('#copyNote').onclick=async()=>{
   clearTimeout(notice);
-  const c=$('#draft').firstChild;
+  const c=$('#copyNote').firstChild;
   try{
    await navigator.clipboard.writeText(summaryText);
    c.textContent='已复制，可直接粘贴 ';
