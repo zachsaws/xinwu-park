@@ -5,12 +5,12 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="新物公园 XINWU PARK · 世界正在不断上新">
-<meta property="og:description" content="新物公园中期愿景预览 · 从一家创新商品集合店，到新品发行网络。">
+<meta property="og:description" content="新物公园中期愿景预览 · 从一家科技买手店，到新品发行网络。">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#edf1f6">
-<meta name="description" content="新物公园，专注于 AI 硬件与创新软件的新品集合店。从精选零售、上市前验证，到新品发行。"><title>新物公园 XINWU PARK · 世界正在不断上新｜愿景预览</title>
+<meta name="description" content="新物公园，一家专注 AI 硬件与创新软件的科技买手店。从精选零售、上市前验证，到新品发行。"><title>新物公园 XINWU PARK · 世界正在不断上新｜愿景预览</title>
 <link rel="icon" href="media/favicon.svg">
-<link rel="stylesheet" href="screen.css?v=2">
+<link rel="stylesheet" href="screen.css?v=4">
 </head>
 <body>
 <header>
@@ -22,7 +22,7 @@
 <main>
 <section id="window">
 <div id="opening" class="poster">
-<canvas id="stage" aria-label="左右滑动浏览五件新品，点选进入集合店" tabindex="0"></canvas>
+<canvas id="stage" aria-label="左右滑动浏览五件新品" tabindex="0"></canvas>
 <div id="fallback" hidden><img src="media/gate.svg" alt="新物公园"></div>
 <div class="headline">
 <h1 aria-label="世界正在不断上新">
@@ -40,50 +40,58 @@
 <path transform="translate(321)" d="M18 2H34L37 10H54V22H49L45 35H56V47H35V54H54V66H35V86Q35 98 24 98H14V86H19Q21 86 21 84V66H1V54H21V47H1V35H11L7 22H2V10H21ZM21 22L24 35H32L35 22ZM5 70H17L11 92H0ZM39 70H49L52 82L45 91ZM59 9L97 2V16L73 21V35H100V49H92V98H78V49H73V61Q73 87 52 99V83Q59 74 59 57Z" fill-rule="evenodd"/>
 </svg>
 </h1>
-<p>专注于 AI 硬件与创新软件的新品集合店</p>
+<p>一家专注 AI 硬件与创新软件的科技买手店</p>
 </div>
 
 
-<div class="foot"><a class="pick" href="#store"><span id="product">桌面 AI 机器人</span> <b>↗</b></a><a href="#store" class="scroll"><span></span>向下探索</a></div>
 </div>
 </section>
-<section id="store" class="story">
- <div class="copy">
+<section id="store" aria-label="创新零售">
+ <div class="shophead">
   <div class="kicker"><i></i>创新零售</div>
-  <h2>新品上架，<br>先拆箱。</h2>
-  <p id="demoLine">每件新品，都有一个上手玩法。<br>店员现场演示，顾客试过再买。</p>
-  <a class="action visitShelf" href="#picks">逛公园特选<span>↓</span></a><a class="action" data-intent="入店选品" href="#contact">推荐新品入店<span>↗</span></a>
+  <h2>一件新品，一种玩法。</h2>
+  <p>按生活场景选品，给每件新品设计一次上手体验，让顾客亲手试出它好在哪。</p>
  </div>
- <div class="art"><canvas id="shop" tabindex="0" aria-label="新物公园集合店，左右拖动旋转"></canvas></div>
+ <div class="gallery"><canvas id="shop" tabindex="0" aria-label="横滑逛店，点中间的展台试一试"></canvas>
+ <div class="storeIndex" role="group" aria-label="店内体验"><button>敲杯子写歌</button><button>阳台观鸟</button><button>随身记灵感</button></div>
+ </div>
 </section>
 <section id="picks" data-issue="0" aria-label="公园特选">
- <div class="shelfTop">
-  <div class="kicker"><i></i>公园特选 <small id="issue">VOL. 01</small></div>
-  <div id="topics" role="group" aria-label="选物主题"><button aria-pressed="true">声音玩具</button><button aria-pressed="false">阳台观鸟</button><button aria-pressed="false">灵感随记</button></div>
- </div>
  <div class="feature">
-  <div id="editorial" aria-live="polite"><h2 id="storyTitle">把日常，<br>做成一首歌。</h2><p id="storyText"></p></div>
-  <div id="toy"><canvas id="exhibit" tabindex="0" aria-label="新物公园声音玩具，点击琴键或用数字键 1 至 8 演奏"></canvas>
-   <button id="tryIt"><span aria-hidden="true">♪</span> <b>听一段</b></button>
-   <span id="hint">点琴键，试试你的旋律</span>
+  <div id="editorial">
+   <div class="kicker"><i></i>公园特选 <small id="issue">VOL. 01</small></div>
+   <div aria-live="polite"><a id="brandLink" rel="noopener noreferrer" target="_blank"></a><h2 id="storyTitle">把一声叮，<br>弹成一首歌。</h2><p id="storyText"></p></div>
   </div>
-  <div id="lineup"><div id="items"></div><small>新物公园独立选品　·　点开看入选理由</small></div>
+  <div id="toy">
+   <div class="cover">
+    <div class="print">
+     <div class="mast">PARK<span> PICKS</span></div>
+     <div class="rule"><span>XINWU PARK</span><b id="editionName">SOUND</b><span id="editionNo">Nº 01</span></div>
+     <div class="pattern"></div>
+     <div class="caption"><img src="media/gate.svg" alt=""><div id="editionLabel">声音玩具</div><div class="barcode"></div></div>
+    </div>
+    <canvas id="exhibit" tabindex="0" aria-label="公园琴，点琴键或用数字键 1 至 8 演奏"></canvas>
+   </div>
+   <div class="try"><button id="tryIt"><span aria-hidden="true">♪</span> <b>听一段</b></button><span id="hint">点琴键，试试你的旋律</span></div>
+  </div>
+  <div id="lineup"><p id="why"></p><small>公园独立选品 · 互动为玩法演示</small></div>
+  <div id="topics" role="group" aria-label="选物主题"><button aria-pressed="true">声音采样</button><button aria-pressed="false">阳台观鸟</button><button aria-pressed="false">灵感随记</button></div>
  </div>
 </section>
 <section id="lab" class="story">
  <div class="copy">
   <div class="kicker"><i></i>商业洞见</div>
-  <h2>上市之前，<br>先见顾客。</h2>
-  <p><span id="question">顾客说喜欢，愿意花多少钱？</span><br>在店里分几天试卖，帮你定卖点、定价格。</p>
-  <a class="action" data-intent="上市前验证" href="#contact">聊聊上市前验证<span>↗</span></a>
+  <h2>新品上市前，<br>先问市场。</h2>
+  <p>带上样机或试用版，来店里验证谁会买、<br>看中什么、愿意花多少钱。</p>
+  <div class="dialNote"><small id="meterLabel"></small><p id="meterPrompt"></p></div>
  </div>
- <div class="art"><canvas id="voices" tabindex="0" aria-label="代表品牌和顾客的立体对话气泡，可左右拖动"></canvas></div>
+ <div class="art"><canvas id="voices" tabindex="0" aria-label="新品观察仪，点刻度或左右滑动，查看人群、卖点、定价和包装"></canvas></div>
 </section>
 <section id="network" aria-label="新品发行">
  <div class="planetStage">
   <div class="intro">
    <div class="kicker"><i></i>新品发行</div>
-   <h2>从一家店，<br>走向更多人。</h2>
+   <h2>好产品，<br>值得走得更远。</h2>
    <p id="routeCopy"></p>
   </div>
   <div class="model"><canvas id="world" tabindex="0" aria-label="发行星球，左右拖动或点按切换渠道"></canvas><div id="stops" role="group" aria-label="发行方向"></div><div class="dialHint">左右滑动星球，探索渠道</div></div>
@@ -108,7 +116,7 @@
 <section id="contact">
 <div class="invite">
 <div class="kicker"><i></i>品牌合作</div>
-<h3>带上新品，<br>公园见。</h3>
+<h3>下一件新物，<br>会是你的吗？</h3>
 <p id="brief">发来产品链接或一段演示视频，<br>聊聊你想让谁先用上它。</p>
 <div id="intents" role="group" aria-label="合作方向"></div>
 <div class="address"><a id="email" href="mailto:zachsaws@gmail.com">zachsaws@gmail.com</a> <button id="copyMail">复制邮箱</button></div>
@@ -129,8 +137,8 @@
  </div>
 </div>
 <footer><a class="brand" href="#window" aria-label="新物公园首页"><img src="media/gate.svg" alt=""><span><img src="media/wordmark.svg" alt="新物公园"><small>XINWU PARK</small></span></a>
-<small class="previewNote">中期愿景预览 · 门店与发行场景为演示</small><a class="follow" href="#window">回到顶部 <span>↑</span></a></footer>
+<small class="previewNote">中期愿景预览 · 门店、验证与发行场景为演示</small><a class="follow" href="#window">回到顶部 <span>↑</span></a></footer>
 </section>
 </main>
-<script defer src="park.min.js?v=2"></script>
+<script defer src="park.min.js?v=4"></script>
 </body></html>

@@ -9,8 +9,8 @@ const offers={
 };
 function el(tag,txt){let e=document.createElement(tag);e.textContent=txt;return e}
 const stories=[
- ['把店里最受欢迎的上手玩法，','连同新品一起，带到更多集合店。'],
- ['把采样器带进乐器店。','录下一个声音，当场弹出一首歌。'],
+ ['把顾客一试就懂的体验，','连同新品一起，带到更多集合店。'],
+ ['让采样器走进乐器店，','让想写歌的人，现场弹出第一段旋律。'],
  ['把编程玩具带进亲子门店。','孩子自己搭，家长在一旁看懂玩法。'],
  ['把运动相机带到户外店。背上登山包，','试试装在哪儿，拍起来最顺手。'],
  ['把样机交给创作者，用上一整天，','拍下最让人想试的那一刻。'],
@@ -77,8 +77,8 @@ export function directory(){
    b.style.setProperty('--pos',distance);b.style.opacity=Math.abs(distance)>1?0:distance?.56:1;
    b.style.pointerEvents=Math.abs(distance)>1?'none':'auto'
   });
-  const bird=focused===1&&key==='living',voice=focused===2&&key==='ecosystem';
-  const [a,b]=bird?['把智能喂鸟器带进户外店，','听一段鸟鸣，认出身边的鸟。']:voice?['把语音笔记带进团队应用市场，','下一次开会，就能试着整理纪要。']:stories[keys.indexOf(key)];
+  const bird=focused===1&&key==='living',voice=focused===2&&key==='office',music=focused===0&&key==='creation';
+  const [a,b]=music?['邀请音乐创作者录下街头的声音，','带着读者，用手机做出第一首歌。']:bird?['把智能喂鸟器带进户外店，','让观鸟爱好者看看镜头下的羽毛细节。']:voice?['把录音夹交给经常外出的团队，','试试在拜访后口述要点，整理成笔记。']:stories[keys.indexOf(key)];
   $('#routeCopy').replaceChildren(a,document.createElement('br'),b);
   $('#surfaceNames').replaceChildren(...names.map(name=>el('span',name)));
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -94,7 +94,7 @@ export function directory(){
  }
  let focused=-1;
  $('#picks').addEventListener('curate',e=>{
-  focused=e.detail;const [kind,index]=[['hardware',1],['hardware',3],['software',0]][focused];
+  focused=e.detail;const [kind,index]=[['software',2],['hardware',3],['hardware',5]][focused];
   display(kind,index)
  });
  let press;
@@ -109,7 +109,7 @@ export function directory(){
  };
  const old=location.hash.startsWith('#channels/')?location.hash.slice(10):'';
  const oldMode=sets[1].includes(old)?1:0;
- display(oldMode?'software':'hardware',Math.max(0,sets[oldMode].indexOf(old)));
+ display(oldMode?'software':'hardware',old?Math.max(0,sets[oldMode].indexOf(old)):1);
  if(location.hash.startsWith('#channels/')){history.replaceState(null,'','#network');$('#network').scrollIntoView({behavior:'instant'})}
  document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{if(mode!==b.dataset.mode)display(b.dataset.mode)});
  globe.addEventListener('visit',e=>select(e.detail));

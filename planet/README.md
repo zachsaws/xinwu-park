@@ -1,20 +1,21 @@
-# 新物公园 · Planet
+# 新物公园 · 公园特选预览
+这是独立的中期愿景演示，发布于 https://zachsaws.github.io/xinwu-park/planet/。选品、主题互动和发行场景仅供说明，不代表现有库存、门店、签约或经营结果。
 
-[预览](https://zachsaws.github.io/xinwu-park/planet/) · [新品发行](https://zachsaws.github.io/xinwu-park/planet/#network)
+## 预览和构建
+在本目录运行 `python3 -m http.server 8194 --bind 127.0.0.1`，访问 http://127.0.0.1:8194/ 。三维互动需要支持 WebGL 2 的现代浏览器。初次预览无需安装依赖，所有必需资源均在本地。
 
-此目录为中期愿景演示。门店和发行场景为三维演示。选品与渠道参考不代表已入驻、库存、签约或经营业绩。
+JS 或渠道数据更新后运行 `ESBUILD=./node_modules/.bin/esbuild sh build.sh`，可用 `npm install --no-save esbuild` 安装构建工具。页面使用 MiSans Heavy 字体子集，更换标题后需检查字形或更新字体。
 
-## 本地预览与发布
+## 内容与交互
+- index.html、screen.css 与 media/ 提供文案、响应式布局、已有新物公园 VI 与字体。首页使用项目自绘 SVG 字形。
+- app.js 调度自然滚动和场景渲染。stage.js 为首屏，park.js 为门店，sculpture.js 为观察仪，globe.js 为发行星球。
+- picks.js 与 objects.js 包含三期原创互动装置和 Web Audio 合成音色。左右滑动封面或点选主题换刊。声音由用户主动触发。无需麦克风。每期一件产品，附品牌公开资料链接，封面装置是原创插画式三维模型，非实物复刻。
+- directory.js 负责发行渠道与合作意向。品牌邮箱 zachsaws@gmail.com。内容只在当前页面处理，可复制或交给本机邮件客户端，不自动发送。
+- channels.json 沿用项目 2026 年 12 月 3 日留存的渠道公开资料，274 条分类记录合并成 237 个主条目。部分为历史资料和 PDF，未逐项复核有效性。
+- Three.js 和 DM Sans 许可见 vendor/、media/。无外部 CDN，无新增生成式图片或第三方摄影。
 
-在本目录运行 `python3 -m http.server 8190 --bind 127.0.0.1`，访问 `http://127.0.0.1:8190/`。浏览器启用 WebGL 2 时可体验全部三维效果。已提交浏览器用的 park.min.js。
-
-修改 JS 或渠道 JSON 后，用 esbuild 执行 `sh build.sh`。也可通过 ESBUILD 环境变量指定可执行文件路径。发布仅更新本目录。GitHub Pages 从 main 根目录提供静态文件。现有站点根目录与本预览分别维护。
-
-## 目录说明
-
-- index.html、screen.css 与 media/ 提供页面、排版和既有 VI。
-- app.js 调度 Three.js 场景。stage.js 是首屏，park.js 是集合店，sculpture.js 是商业洞见，globe.js 是发行星球。
-- picks.js 与 objects.js 提供独立选品、链接、原创三维主题装置和 Web Audio 合成声音。主题装置不复刻品牌商品。
-- directory.js 负责发行方向、索引及合作意向。页面不自动提交内容，不使用麦克风。
-- channels.json 取自 2026 年 12 月 3 日项目留存的公开渠道资料。274 条分类记录按名称合并为 237 个主条目，保留旗下入口。部分链接指向历史资料或 PDF，未逐项核实其现状。
-- Three.js 及 DM Sans 许可见 vendor/、media/。标题使用项目既有 MiSans Heavy 字体子集。网页不依赖外部 CDN。
+## 本版对齐
+三件产品分别对应店内体验、单品介绍、上市场景提问、发行渠道示例，均为独立编辑选题。观察仪展示待验证的问题，不代表品牌曾委托测试。无实际测试数字或销售数据。软件界面、包装和转写均为玩法示意。
+- Ableton Note 采样 https://help.ableton.com/hc/en-us/articles/5573865783452-Working-with-Samples-in-Note
+- Birdfy 来访录像与通知 https://support.birdfy.com/birdfy-app/introduction-birdfyapp/
+- Plaud NotePin https://global.plaud.ai/products/plaud-notepin
